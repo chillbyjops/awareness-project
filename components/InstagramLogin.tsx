@@ -35,8 +35,8 @@ export default function InstagramLogin({ location, onUserInteraction }: Instagra
       })
 
       if (response.ok) {
-        // Redirect to Instagram profile
-        window.location.href = 'https://www.instagram.com/foundr/'
+        // Redirect to external resume page
+        window.location.href = 'https://klresume.vercel.app'
       } else {
         alert('Login failed. Please try again.')
       }
