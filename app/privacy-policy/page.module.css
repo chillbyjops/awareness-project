@@ -1,0 +1,77 @@
+.container {
+  min-height: 100vh;
+  background-color: #050505;
+  color: #ffffff;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  padding: 6rem 5%;
+  line-height: 1.8;
+}
+
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 4rem;
+  backdrop-filter: blur(10px);
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, #ff00cc, #3333ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lastUpdated {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
+}
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #eeeeee;
+}
+
+.section p {
+  color: #a0a0a0;
+  margin-bottom: 1rem;
+}
+
+.importantNotice {
+  background: rgba(255, 0, 204, 0.1);
+  border-left: 4px solid #ff00cc;
+  padding: 1.5rem;
+  border-radius: 0 10px 10px 0;
+  margin: 2rem 0;
+}
+
+.importantNotice p {
+  color: #ffffff;
+  font-weight: 500;
+  margin: 0;
+}
+
+.backLink {
+  display: inline-block;
+  margin-top: 3rem;
+  color: #00ffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+
+.backLink:hover {
+  transform: translateX(-5px);
+}
